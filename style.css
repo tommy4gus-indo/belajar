@@ -475,7 +475,3 @@ html, body { overscroll-behavior-x: none; }
 #aksi-tentang { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; }
 #aksi-tentang button { width: 100%; margin: 0; font-size: 15px; padding: 10px; }
 
-.lapisan-modal[hidden] { display: none; }
-
-
-
