@@ -94,7 +94,7 @@ formAuth.addEventListener("submit", async (e) => {
   const password = $("password").value;
 
   try {
-    catatHariLogin();  
+	catatHariLogin();
     if (modeDaftar) {
       await createUserWithEmailAndPassword(auth, email, password);
     } else {
@@ -1914,6 +1914,8 @@ ukurKanvas();
 let temaTersimpan = "polos";
 try { temaTersimpan = localStorage.getItem("tema") || "polos"; } catch (e) { /* abaikan */ }
 terapkanTema(temaTersimpan);
+
+
 
 // ---------- VERSI, TENTANG, DONASI, STATISTIK, SESI HARIAN ----------
 
