@@ -25,6 +25,12 @@
       <span id="teks-ganti">Belum punya akun?</span>
       <a href="#" id="link-ganti">Daftar</a>
     </p>
+
+	<p id="statistik" class="statistik" hidden></p>
+    <div class="kaki-login">
+      <span id="versi-login"></span>
+      <a href="#" id="link-tentang-login">Tentang &amp; Disclaimer</a>
+    </div>
   </main>
 
   <!-- Aplikasi (tampil kalau sudah login) -->
@@ -159,6 +165,40 @@
         <p class="total-baris"><span>Total</span> <strong id="selesai-total"></strong></p>
         <p class="total-baris"><span>Diterima</span> <strong id="selesai-diterima"></strong></p>
         <p class="total-baris"><span>Kembalian</span> <strong id="selesai-kembalian"></strong></p>
+		  <!-- Tentang & Disclaimer -->
+  <div id="lapisan-tentang" class="lapisan-modal" hidden>
+    <section class="lembar-modal" role="dialog" aria-modal="true" aria-labelledby="judul-tentang">
+      <h2 id="judul-tentang">Tentang aplikasi</h2>
+      <p>Aplikasi kasir (POS) ini dibuat oleh <strong>Tommy Agus</strong> dan <strong>gratis</strong> untuk siapa saja yang membutuhkan.</p>
+
+      <h3>Disclaimer</h3>
+      <ul>
+        <li>Aplikasi ini memakai server dan database <strong>gratis</strong>, jadi ada batas pemakaian: siapa cepat, dia dapat. Layanan bisa melambat, dijeda, atau berhenti sewaktu-waktu.</li>
+        <li>Tidak ada jaminan ketersediaan maupun ketepatan data. Tetap simpan catatan penting usahamu sendiri, misalnya rekap harian.</li>
+        <li>Data yang disimpan: email, nama, nomor HP, dan data usaha yang kamu masukkan (item, pesanan, pembelian). Data dipakai hanya agar aplikasi berfungsi.</li>
+        <li>Chat World bisa dibaca semua pengguna. Jangan menulis informasi pribadi atau rahasia di sana.</li>
+      </ul>
+
+      <h3>Butuh versi pribadi?</h3>
+      <p>Aplikasi seperti ini juga bisa dibuatkan khusus untuk usahamu. Hubungi Tommy lewat WhatsApp: 08999 211 658.</p>
+      <a class="tombol-link" href="https://wa.me/628999211658" target="_blank" rel="noopener">Chat lewat WhatsApp</a>
+
+      <p class="kecil">Versi <span id="versi-tentang"></span></p>
+      <button type="button" id="tombol-tutup-tentang">Tutup</button>
+    </section>
+  </div>
+
+  <!-- Dukung program -->
+  <div id="lapisan-donasi" class="lapisan-modal" hidden>
+    <section class="lembar-modal" role="dialog" aria-modal="true" aria-labelledby="judul-donasi">
+      <h2 id="judul-donasi">Dukung program ini ☕</h2>
+      <p>Aplikasi ini gratis. Kalau terasa membantu dan kamu ingin ikut menopang biaya pengembangannya, boleh berdonasi seikhlasnya. Tidak wajib, dan tidak mengubah fitur apa pun.</p>
+      <img id="gambar-qris" class="qris" src="qris.png" alt="QR untuk donasi">
+      <a id="link-donasi" class="tombol-link" href="#" target="_blank" rel="noopener" hidden>Buka halaman donasi</a>
+      <button type="button" id="tombol-tutup-donasi">Tutup</button>
+    </section>
+  </div>
+		  
 		<pre id="struk-teks" class="struk"></pre>
         <div class="struk-aksi">
           <button type="button" id="tombol-bagikan-struk">Bagikan</button>
