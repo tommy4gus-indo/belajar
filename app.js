@@ -1919,7 +1919,7 @@ terapkanTema(temaTersimpan);
 
 // ---------- VERSI, TENTANG, DONASI, STATISTIK, SESI HARIAN ----------
 
-const VERSI_APP = "1.0.0";   // naikkan tiap rilis (samakan dengan nama cache di sw.js)
+const VERSI_APP = "1.0.1";   // naikkan tiap rilis (samakan dengan nama cache di sw.js)
 const LINK_DONASI = "";      // isi tautan Saweria/Trakteer kalau ada, contoh "https://saweria.co/namamu"
 const JAM_GANTI_HARI = 4;    // sesi login berlaku sampai jam 04:00 WIB berikutnya (0 = tengah malam)
 
