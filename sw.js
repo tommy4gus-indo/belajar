@@ -1,4 +1,4 @@
-const CACHE = "app-pertama-v 1.6";
+const CACHE = "app-pertama-v1.6";
 const FILES = [
   "./",
   "./index.html",
