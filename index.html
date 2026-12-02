@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0 viewport-fit=cover">
   <meta name="theme-color" content="#4f46e5">
   <title>Aplikasi Pertamaku</title>
   <link rel="manifest" href="manifest.json">
@@ -29,10 +29,145 @@
 
   <!-- Aplikasi (tampil kalau sudah login) -->
   <div id="halaman-app" hidden>
-    <nav class="tab">
+  <!--  <nav class="tab">
       <button id="tab-chat" class="aktif">Chat</button>
       <button id="tab-profil">Profil</button>
     </nav>
+-->
+    <nav class="menu-bawah">
+      <button id="tab-chat" aria-label="Chat" title="Chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+      </button>
+	  
+	  <button id="tab-kasir" aria-label="Kasir" title="Kasir">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+      </button>
+	  
+      <button id="tab-laporan" aria-label="Laporan" title="Laporan">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+      </button>
+	  
+      <button id="tab-item" aria-label="Item" title="Item">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/>
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+          <line x1="12" y1="22.08" x2="12" y2="12"/>
+        </svg>
+      </button>
+	  
+	   <button id="tab-pembelian" aria-label="Pembelian" title="Pembelian" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+          <line x1="9" y1="12" x2="15" y2="12"/>
+          <line x1="9" y1="16" x2="15" y2="16"/>
+        </svg>
+      </button>
+	  
+      <button id="tab-profil" aria-label="Profil" title="Profil">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </button>
+    </nav>
+	
+	 <!-- Tombol dan panel info -->
+    <button id="tombol-panel" class="tombol-panel" aria-label="Buka info" title="Info">☰</button>
+
+    <div id="lapisan" class="lapisan" hidden></div>
+
+    <aside id="panel-info" class="panel-info" aria-label="Info pengguna">
+      <button id="tutup-panel" class="tutup-panel" aria-label="Tutup">×</button>
+      <p id="panel-jam" class="jam">--.--.--</p>
+      <p id="panel-tanggal" class="tanggal"></p>
+      <dl>
+        <dt>Nama</dt>
+        <dd id="panel-nama">-</dd>
+        <dt>PT / Usaha</dt>
+        <dd id="panel-pt">Belum diatur</dd>
+        <dt>Role</dt>
+        <dd id="panel-role">Belum diatur</dd>
+        <dt>Email</dt>
+        <dd id="panel-email">-</dd>
+      </dl>
+    </aside>
+	
+	    <!-- Lembar detail meja (muncul dari bawah) -->
+    <div id="lapisan-meja" class="lapisan" hidden></div>
+   <!-- <section id="lembar-meja" class="lembar" aria-label="Detail meja">
+         <div class="lembar-kepala">
+        <h2 id="lembar-judul">Meja</h2>
+        <button type="button" id="tutup-lembar" class="tutup-lembar" aria-label="Tutup">×</button>
+      </div>
+      <p id="lembar-status" class="status"></p>
+      <div id="lembar-info" class="info-meja"></div>
+      <ul id="lembar-baris" class="baris-pesanan"></ul>
+      <p class="total-baris"><span>Total</span> <strong id="lembar-total">Rp 0</strong></p>
+
+      <h3 class="judul-kecil">Tambah menu</h3>
+      <div id="lembar-menu" class="menu-pilih"></div> -->
+        <section id="lembar-meja" class="lembar" aria-label="Detail meja">
+      <div class="lembar-kepala">
+        <h2 id="lembar-judul">Meja</h2>
+        <button type="button" id="tutup-lembar" class="tutup-lembar" aria-label="Tutup">×</button>
+      </div>
+      <p id="lembar-status" class="status"></p>
+
+      <!-- Tampilan utama: isi pesanan dan menu -->
+      <div id="lembar-isi">
+        <div id="lembar-info" class="info-meja"></div>
+        <ul id="lembar-baris" class="baris-pesanan"></ul>
+        <p class="total-baris"><span>Total</span> <strong id="lembar-total">Rp 0</strong></p>
+        <button type="button" id="tombol-bayar" hidden>Bayar</button>
+
+        <h3 class="judul-kecil">Tambah menu</h3>
+		<div id="lembar-kategori" class="chip-baris" hidden></div>
+        <div id="lembar-menu" class="menu-pilih"></div>
+      </div>
+
+      <!-- Tampilan pembayaran -->
+      <div id="lembar-bayar" class="rata-kiri" hidden>
+        <p class="total-baris"><span>Total tagihan</span> <strong id="bayar-total">Rp 0</strong></p>
+
+        <label for="bayar-diterima">Uang diterima (Rp)</label>
+        <input id="bayar-diterima" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+        <div class="uang-cepat">
+          <button type="button" id="bayar-pas">Uang pas</button>
+          <button type="button" data-uang="50000">50.000</button>
+          <button type="button" data-uang="100000">100.000</button>
+        </div>
+
+        <p class="total-baris"><span>Kembalian</span> <strong id="bayar-kembalian">Rp 0</strong></p>
+        <button type="button" id="tombol-konfirmasi-bayar">Konfirmasi pembayaran</button>
+        <button type="button" id="tombol-batal-bayar" class="sekunder">Kembali</button>
+      </div>
+
+      <!-- Tampilan setelah berhasil -->
+      <div id="lembar-selesai" hidden>
+        <h3 class="judul-kecil">✅ Pembayaran berhasil</h3>
+        <p class="total-baris"><span>Total</span> <strong id="selesai-total"></strong></p>
+        <p class="total-baris"><span>Diterima</span> <strong id="selesai-diterima"></strong></p>
+        <p class="total-baris"><span>Kembalian</span> <strong id="selesai-kembalian"></strong></p>
+		<pre id="struk-teks" class="struk"></pre>
+        <div class="struk-aksi">
+          <button type="button" id="tombol-bagikan-struk">Bagikan</button>
+          <button type="button" id="tombol-cetak-struk">Cetak</button>
+        </div>
+        <button type="button" id="tombol-selesai">Selesai</button>
+      </div>
+    </section>
+	
 
     <!-- Chat -->
     <section id="bagian-chat" class="kartu chat">
@@ -44,8 +179,190 @@
         <button type="submit" id="tombol-chat">Kirim</button>
       </form>
     </section>
+	
+	<!-- Kasir -->
+	<section id="bagian-kasir" class="kartu" hidden>
+      <h2>🛒 Kasir</h2>
+      <p id="status-meja" class="status"></p>
 
-    <!-- Profil -->
+      <!-- Pengaturan: hanya admin -->
+      <details id="blok-pengaturan-meja" class="pengaturan" hidden>
+        <summary>⚙️ Pengaturan meja</summary>
+        <form id="form-meja" class="rata-kiri">
+          <label for="isi-jumlah-meja">Jumlah meja</label>
+          <input id="isi-jumlah-meja" type="number" min="1" max="100" step="1" inputmode="numeric" required>
+
+          <label for="isi-batas-menit">Batas lama dine-in (menit, 1 sampai 120)</label>
+          <input id="isi-batas-menit" type="number" min="1" max="120" step="1" inputmode="numeric" required>
+          <div class="pilihan-cepat">
+            <button type="button" data-menit="30">30</button>
+            <button type="button" data-menit="45">45</button>
+            <button type="button" data-menit="60">60</button>
+            <button type="button" data-menit="90">90</button>
+            <button type="button" data-menit="120">120</button>
+          </div>
+
+          <button type="submit" id="tombol-simpan-meja">Simpan</button>
+        </form>
+      </details>
+
+      <div id="grid-meja" class="grid-meja"></div>
+    </section>
+
+    <!-- Laporan -->
+    <section id="bagian-laporan" class="kartu" hidden>
+      <h2>📊 Laporan</h2>
+
+      <div class="periode">
+        <button type="button" data-hari="1" class="terpilih">Hari ini</button>
+        <button type="button" data-hari="7">7 hari</button>
+        <button type="button" data-hari="30">30 hari</button>
+      </div>
+      <p id="status-laporan" class="status"></p>
+
+      <div id="isi-laporan" hidden>
+        <div class="kartu-angka">
+          <div><span class="label">Penjualan</span><strong id="lap-omzet">-</strong></div>
+          <div><span class="label">Transaksi</span><strong id="lap-transaksi">-</strong></div>
+          <div><span class="label">Rata-rata</span><strong id="lap-rata">-</strong></div>
+        </div>
+
+        <div class="kartu-angka">
+          <div><span class="label">Modal</span><strong id="lap-modal">-</strong></div>
+          <div><span class="label">Untung</span><strong id="lap-laba">-</strong></div>
+          <div><span class="label">Margin</span><strong id="lap-margin">-</strong></div>
+        </div>
+
+        <div id="blok-grafik">
+          <h3 class="judul-kecil">Penjualan per hari</h3>
+          <div id="lap-grafik" class="grafik"></div>
+          <div class="grafik-label"><span id="grafik-awal"></span><span id="grafik-akhir"></span></div>
+        </div>
+
+        <h3 class="judul-kecil">Item terlaris</h3>
+        <ol id="lap-terlaris" class="daftar-lap"></ol>
+
+        <h3 class="judul-kecil">Penjualan per kasir</h3>
+        <ul id="lap-kasir" class="daftar-lap"></ul>
+      </div>
+    </section>
+    
+    <!-- Pembelian -->
+    <section id="bagian-pembelian" class="kartu" hidden>
+      <h2>🧾 Pembelian</h2>
+
+      <!-- Tampilan daftar PO -->
+      <div id="po-daftar-view">
+        <div id="po-perlu" class="rata-kiri" hidden>
+          <h3>⚠️ Perlu dipesan</h3>
+          <ul id="po-perlu-daftar" class="daftar-lap"></ul>
+        </div>
+
+        <form id="form-po" class="rata-kiri">
+          <label for="po-pemasok">Buat PO baru, nama pemasok</label>
+          <input id="po-pemasok" type="text" maxlength="80" autocomplete="off" placeholder="Contoh: Toko Sumber Rejeki" required>
+          <button type="submit" id="tombol-buat-po">+ Buat PO</button>
+        </form>
+
+        <p id="status-po" class="status"></p>
+        <ul id="po-daftar" class="daftar-item"></ul>
+      </div>
+
+      <!-- Tampilan satu PO -->
+      <div id="po-detail-view" hidden>
+        <button type="button" id="po-kembali" class="sekunder">← Semua PO</button>
+        <h3 id="po-judul"></h3>
+        <p id="po-info" class="status"></p>
+        <ul id="po-baris" class="daftar-item"></ul>
+        <p><strong id="po-total"></strong></p>
+
+        <form id="form-po-item" class="rata-kiri">
+          <label for="po-item">Item</label>
+          <select id="po-item"></select>
+
+          <label for="po-qty">Jumlah</label>
+          <input id="po-qty" type="number" min="1" max="1000000" step="1" inputmode="numeric" value="1" required>
+
+          <label for="po-harga">Harga beli per satuan (Rp)</label>
+          <input id="po-harga" type="number" min="0" max="100000000" step="1" inputmode="numeric" required>
+
+          <button type="submit" id="tombol-po-item">Tambah ke PO</button>
+        </form>
+
+        <div id="po-aksi"></div>
+        <p id="status-po-detail" class="status"></p>
+      </div>
+    </section>
+
+
+    <!-- Profil 
+	<button id="tab-item">Item</button>-->
+
+	<!-- Item 1
+	<section id="bagian-item" class="kartu" hidden>
+		<h2>📦 Daftar Item</h2>
+		<p id="status-item" class="status"></p>
+		<ul id="daftar-item" class="daftar-item"></ul>
+		<button id="tombol-muat-item">Muat ulang</button>
+	</section>
+	-->
+	
+	<!-- Daftar Item -->
+	    <section id="bagian-item" class="kartu" hidden>
+      <h2>📦 Daftar Item</h2>
+      <p id="status-item" class="status"></p>
+
+      <!-- Hanya tampil untuk admin -->
+      <div id="blok-tambah-item" class="rata-kiri" hidden>
+	    <details id="blok-kategori" class="pengaturan">
+          <summary>🏷️ Kelola kategori</summary>
+          <ul id="daftar-kategori" class="daftar-item"></ul>
+          <form id="form-kategori" class="rata-kiri">
+            <input type="hidden" id="kategori-id">
+            <label for="kategori-nama">Nama kategori</label>
+            <input id="kategori-nama" type="text" maxlength="40" autocomplete="off" placeholder="Contoh: Minuman" required>
+            <button type="submit" id="tombol-simpan-kategori">Tambah kategori</button>
+            <button type="button" id="tombol-batal-kategori" class="sekunder" hidden>Batal</button>
+          </form>
+        </details>
+		
+        <button type="button" id="tombol-buka-form-item" class="sekunder">+ Tambah item</button>
+
+        <form id="form-item" hidden>
+          <input type="hidden" id="item-id">
+
+          <label for="item-nama">Nama item</label>
+          <input id="item-nama" type="text" maxlength="80" autocomplete="off" required>
+		  <label for="item-kategori">Kategori</label>
+          <select id="item-kategori"></select>
+
+          <div id="kolom-harga">
+            <label for="item-harga">Harga jual (Rp)</label>
+            <input id="item-harga" type="number" min="0" max="100000000" step="1" inputmode="numeric" required>
+          </div>
+
+          <label for="item-harga-beli">Harga beli (Rp)</label>
+          <input id="item-harga-beli" type="number" min="0" max="100000000" step="1" inputmode="numeric" value="0" required>
+          
+          <label for="item-stok">Stok</label>
+          <input id="item-stok" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0" required>
+
+          <label for="item-stok-min">Stok minimum (tanda "hampir habis")</label>
+          <input id="item-stok-min" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0" required>
+		  
+          <button type="submit" id="tombol-simpan-item">Tambah item</button>
+          <button type="button" id="tombol-batal-item" class="sekunder">Batal</button>
+        </form>
+      </div>
+
+      <ul id="daftar-item" class="daftar-item"></ul>
+      <button id="tombol-muat-item">Muat ulang</button>
+    </section>
+	
+	
+	
+	
+	
     <section id="bagian-profil" class="kartu" hidden>
       <h1>Profil Saya</h1>
       <form id="form-profil" class="rata-kiri">
@@ -58,13 +375,72 @@
         <label for="profil-hp">No. HP</label>
         <input id="profil-hp" type="tel" placeholder="08xxxxxxxxxx" maxlength="20" autocomplete="tel" inputmode="tel" required>
 
+        <button type="button" id="tombol-edit" class="sekunder" hidden>Edit</button>
         <button type="submit" id="tombol-simpan">Simpan</button>
+        <button type="button" id="tombol-batal" class="sekunder" hidden>Batal</button>
       </form>
       <p id="status-profil" class="status" role="status"></p>
+	  
+	        <hr class="garis">
+
+      <div id="blok-usaha" class="rata-kiri">
+        <h2 class="judul-kecil">Usaha</h2>
+        <p id="status-usaha" class="status"></p>
+
+        <!-- Belum terdaftar di usaha -->
+        <div id="usaha-belum" hidden>
+          <div class="dua-tombol">
+            <button type="button" id="pilih-buat" class="sekunder">Buat usaha baru</button>
+            <button type="button" id="pilih-gabung" class="sekunder">Punya kode undangan</button>
+          </div>
+          <form id="form-usaha" hidden>
+            <label id="label-usaha" for="isi-usaha">Nama PT / usaha</label>
+            <input id="isi-usaha" type="text" maxlength="80" autocomplete="off" required>
+            <button type="submit" id="tombol-usaha">Simpan</button>
+          </form>
+        </div>
+
+        <!-- Sudah terdaftar di usaha -->
+        <div id="usaha-sudah" hidden>
+          <dl class="info">
+            <dt>PT / Usaha</dt>
+            <dd id="usaha-nama">-</dd>
+            <dt>Role</dt>
+            <dd id="usaha-role">-</dd>
+          </dl>
+
+          <!-- Hanya tampil untuk admin -->
+          <div id="blok-undangan" hidden>
+            <h3 class="judul-kecil">Tambah pegawai</h3>
+            <label for="pilih-role">Role pegawai</label>
+            <select id="pilih-role">
+              <option value="kasir">Kasir</option>
+              <option value="purchasing">Purchasing</option>
+            </select>
+            <button type="button" id="tombol-undangan">Buat kode undangan</button>
+
+            <div id="hasil-undangan" class="hasil-undangan" hidden>
+              <code id="kode-undangan"></code>
+              <button type="button" id="tombol-salin" aria-label="Salin kode" title="Salin kode">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+            <p id="info-undangan" class="status"></p>
+          </div>
+        </div>
+      </div>
+	  
+	  
       <button id="tombol-keluar" class="sekunder">Keluar</button>
     </section>
   </div>
 
+  <pre id="cetak-struk"></pre>
+  
+  <canvas id="latar" aria-hidden="true"></canvas>
   <p id="memuat">Memuat...</p>
 
   <script type="module" src="app.js"></script>
