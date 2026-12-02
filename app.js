@@ -94,6 +94,7 @@ formAuth.addEventListener("submit", async (e) => {
   const password = $("password").value;
 
   try {
+    catatHariLogin();  
     if (modeDaftar) {
       await createUserWithEmailAndPassword(auth, email, password);
     } else {
@@ -1720,6 +1721,7 @@ document.addEventListener("touchend", (e) => {
 onAuthStateChanged(auth, (user) => {
   memuat.hidden = true;
   if (user) {
+	if (sesiKedaluwarsa()) { akhiriSesiHarian(); return; }
     halamanLogin.hidden = true;
     halamanApp.hidden = false;
     bukaTab("profil");
@@ -1912,3 +1914,95 @@ ukurKanvas();
 let temaTersimpan = "polos";
 try { temaTersimpan = localStorage.getItem("tema") || "polos"; } catch (e) { /* abaikan */ }
 terapkanTema(temaTersimpan);
+
+// ---------- VERSI, TENTANG, DONASI, STATISTIK, SESI HARIAN ----------
+
+const VERSI_APP = "1.0.0";   // naikkan tiap rilis (samakan dengan nama cache di sw.js)
+const LINK_DONASI = "";      // isi tautan Saweria/Trakteer kalau ada, contoh "https://saweria.co/namamu"
+const JAM_GANTI_HARI = 4;    // sesi login berlaku sampai jam 04:00 WIB berikutnya (0 = tengah malam)
+
+$("versi-login").textContent = "v" + VERSI_APP;
+$("versi-tentang").textContent = VERSI_APP;
+
+// -- Jendela Tentang dan Donasi --
+function bukaModal(id) { $(id).hidden = false; }
+function tutupModal(id) { $(id).hidden = true; }
+
+for (const id of ["lapisan-tentang", "lapisan-donasi"]) {
+  $(id).addEventListener("click", (e) => { if (e.target === $(id)) tutupModal(id); });
+}
+$("tombol-tutup-tentang").addEventListener("click", () => tutupModal("lapisan-tentang"));
+$("tombol-tutup-donasi").addEventListener("click", () => tutupModal("lapisan-donasi"));
+$("link-tentang-login").addEventListener("click", (e) => {
+  e.preventDefault();
+  bukaModal("lapisan-tentang");
+});
+
+// Tombol di bagian bawah panel info
+const wadahAksi = document.createElement("div");
+wadahAksi.id = "aksi-tentang";
+for (const a of [
+  { teks: "ℹ️ Tentang & Disclaimer", modal: "lapisan-tentang" },
+  { teks: "☕ Dukung program ini", modal: "lapisan-donasi" }
+]) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "sekunder";
+  b.textContent = a.teks;
+  b.addEventListener("click", () => { tutupPanel(); bukaModal(a.modal); });
+  wadahAksi.appendChild(b);
+}
+$("panel-info").appendChild(wadahAksi);
+
+// Donasi: tautan hanya tampil kalau diisi; gambar QRIS disembunyikan kalau filenya tidak ada
+if (LINK_DONASI) {
+  $("link-donasi").href = LINK_DONASI;
+  $("link-donasi").hidden = false;
+}
+const gambarQris = $("gambar-qris");
+if (gambarQris.complete && gambarQris.naturalWidth === 0) gambarQris.hidden = true;
+gambarQris.addEventListener("error", () => { gambarQris.hidden = true; });
+
+// -- Jumlah usaha dan pengguna terdaftar (halaman login) --
+async function muatStatistik() {
+  try {
+    const res = await fetch(API + "/api/statistik");
+    if (!res.ok) return;
+    const d = await res.json();
+    const el = $("statistik");
+    el.textContent =
+      `🏪 ${d.usaha.toLocaleString("id-ID")} usaha · 👥 ${d.pengguna.toLocaleString("id-ID")} pengguna terdaftar`;
+    el.hidden = false;
+  } catch (e) { /* kalau gagal, tidak ditampilkan */ }
+}
+muatStatistik();
+
+// -- Logout otomatis saat hari berganti --
+// "Hari kerja" menurut WIB (UTC+7), batasnya jam JAM_GANTI_HARI
+function kodeHariKerja() {
+  const geser = (7 - JAM_GANTI_HARI) * 3600 * 1000;
+  return new Date(Date.now() + geser).toISOString().slice(0, 10); // contoh "2026-12-02"
+}
+
+function catatHariLogin() {
+  try { localStorage.setItem("hariLogin", kodeHariKerja()); } catch (e) { /* abaikan */ }
+}
+
+function sesiKedaluwarsa() {
+  if (!auth.currentUser) return false;
+  let tersimpan = null;
+  try { tersimpan = localStorage.getItem("hariLogin"); } catch (e) { return false; }
+  if (!tersimpan) { catatHariLogin(); return false; }   // sesi lama sebelum fitur ini
+  return tersimpan !== kodeHariKerja();
+}
+
+function akhiriSesiHarian() {
+  signOut(auth).then(() => {
+    errorEl.textContent = "Sesi berakhir karena hari sudah berganti. Silakan masuk lagi.";
+  });
+}
+
+setInterval(() => { if (sesiKedaluwarsa()) akhiriSesiHarian(); }, 60 * 1000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && sesiKedaluwarsa()) akhiriSesiHarian();
+});
